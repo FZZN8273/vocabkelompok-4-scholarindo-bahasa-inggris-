@@ -1,0 +1,752 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎭 Tugas kelompok 4 Setoran Basic Vocab</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #fff9e6 0%, #ffe6f0 100%);
+            font-family: 'Quicksand', sans-serif;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px 25px;
+            border: 3px solid white;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #6b4e71;
+            text-shadow: 4px 4px 0 #ffd5e5;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .group {
+            background: #ffd5e5;
+            padding: 12px 25px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 3px dashed #b380aa;
+            font-weight: 600;
+            color: #4a2e4a;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 0 #b380aa;
+        }
+        .chat {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 30px 0;
+        }
+        .message {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+        }
+        .avatar {
+            width: 55px;
+            height: 55px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            border: 4px solid white;
+            box-shadow: 0 6px 0 #d48c9c;
+            flex-shrink: 0;
+        }
+        .bubble {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 25px 25px 25px 5px;
+            background: white;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.05);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border: 3px solid #ffe6f0;
+            position: relative;
+        }
+        .bubble::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            bottom: 8px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-bottom: 3px solid #ffe6f0;
+            border-left: 3px solid #ffe6f0;
+            border-radius: 0 0 0 20px;
+        }
+        .fauzan .bubble {
+            background: #d4f1f9;
+            border-color: #8ac4d0;
+        }
+        .fauzan .avatar {
+            background: #8ac4d0;
+        }
+        .elis .bubble {
+            background: #ffdab9;
+            border-color: #e6a57e;
+        }
+        .elis .avatar {
+            background: #e6a57e;
+        }
+        .anggrianti .bubble {
+            background: #e2d1ff;
+            border-color: #b79ced;
+        }
+        .anggrianti .avatar {
+            background: #b79ced;
+        }
+        .vocab-unit1 {
+            background: #c2e0f0;
+            color: #1d4e6b;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 2px 1px;
+            border: 2px solid #58a5c7;
+            box-shadow: 0 2px 0 #3b748b;
+            cursor: help;
+        }
+        .vocab-unit2 {
+            background: #c7e9c0;
+            color: #1e5622;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 2px 1px;
+            border: 2px solid #5fa86a;
+            box-shadow: 0 2px 0 #3f6b46;
+            cursor: help;
+        }
+        .vocab-unit3 {
+            background: #fed8b1;
+            color: #714a1e;
+            padding: 2px 8px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 2px 1px;
+            border: 2px solid #e09f4a;
+            box-shadow: 0 2px 0 #a8722e;
+            cursor: help;
+        }
+        .info-unit {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 25px 0 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #aaa;
+        }
+        .table-wrap {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin-top: 35px;
+            border: 4px solid #ffe0a5;
+            box-shadow: 0 10px 0 #ccb17a;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 20px;
+        }
+        th {
+            background: #ffe0a5;
+            padding: 12px;
+            font-size: 1rem;
+        }
+        td, th {
+            border: 2px solid #ffc88a;
+            padding: 10px 6px;
+            vertical-align: top;
+        }
+        td {
+            background: #fffdf6;
+        }
+        .footnote {
+            margin-top: 20px;
+            background: #ffefc0;
+            padding: 15px;
+            border-radius: 20px;
+            font-style: italic;
+            border-left: 10px solid #f5b042;
+        }
+        .emoji-big {
+            font-size: 1.8rem;
+        }
+        hr {
+            border: 4px dotted #ffafcc;
+            margin: 30px 0 15px;
+            width: 80%;
+        }
+
+        /* ------- BAGIAN AUDIO BARU ------- */
+        .thanks-section {
+            margin-top: 40px;
+            background: #fff3cd;
+            border: 5px dashed #f9a826;
+            border-radius: 60px 60px 60px 0;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 12px 0 #d48c2b;
+        }
+        .thanks-section p {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #6b3f00;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #ffe29a;
+        }
+        .audio-card {
+            background: white;
+            padding: 20px;
+            border-radius: 50px;
+            width: 100%;
+            max-width: 400px;
+            border: 4px solid #f9a826;
+            box-shadow: 0 8px 0 #b96f00;
+        }
+        .tap-effect {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            background: #ffd966;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 3px solid white;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-8px); }
+        }
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 30px;
+        }
+        /* --------------------------------- */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>
+                🎬 VOCAB CHAT
+                <span style="font-size:2rem;">🎀</span>
+            </h1>
+            <div style="background: #ffe6f0; padding: 10px 18px; border-radius: 50px; font-weight: 700;">
+                📚 45/45 VOCAB
+            </div>
+        </div>
+        <div class="group">
+            👥 Kelompok: Fauzan · Juni · Intan
+        </div>
+
+        <!-- KETERANGAN WARNA -->
+        <div class="info-unit">
+            <span class="badge" style="background:#c2e0f0; border-color:#58a5c7;">🔵 Unit 1 – Greetings &amp; Expressions</span>
+            <span class="badge" style="background:#c7e9c0; border-color:#5fa86a;">🟢 Unit 2 – Pronoun &amp; Basic Verb</span>
+            <span class="badge" style="background:#fed8b1; border-color:#e09f4a;">🟠 Unit 3 – Noun, Adjective, Adverb</span>
+        </div>
+
+        <!-- PERCAKAPAN LUCU – SATU ALUR TAMAN ➡ PERPUSTAKAAN ➡ KANTIN -->
+        <div class="chat">
+            <!-- TAMAN KAMPUS -->
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="greetings">Good 
+                    morning</span>, Juni! <span class="vocab-unit1" title="greetings">How are 
+                    you?</span>
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Morning, Fauzan! I’m fine. <span class="vocab-unit1" 
+                    title="introduce">Oh, this is Intan, our new friend.</span>
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="respond">Hi, Fauzan! Nice 
+                    to meet you.</span>
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="respond">Nice to meet you 
+                    too, Intan.</span> <span class="vocab-unit1" title="polite">Please</span>, have 
+                    a seat.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Thanks! This campus is so <span class="vocab-unit3" 
+                    title="quiet">quiet</span> in the morning. I like it.
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Yeah, but at noon it’s <span class="vocab-unit3" 
+                    title="noisy">noisy</span> and <span class="vocab-unit3" 
+                    title="crowded">crowded</span>.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit3" title="opinion">In my 
+                    opinion</span>, morning is the best time to study.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    True. It’s still <span class="vocab-unit3" 
+                    title="empty">empty</span> here.
+                </div>
+            </div>
+            <!-- TAMBAHAN VOCAB UNIT 1 -->
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    By the way, is this a <span class="vocab-unit1" 
+                    title="formal">formal</span> event? 🤔
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    No, it's totally <span class="vocab-unit1" 
+                    title="informal">informal</span>. Just friends hanging out!
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Fauzan, your <span class="vocab-unit1" 
+                    title="expression">expression</span> is so funny right now! 😆
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Haha, it's my special <span class="vocab-unit1" 
+                    title="gesture">gesture</span> to make you laugh!
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Aww, always be <span class="vocab-unit1" 
+                    title="respectful">respectful</span>, guys. ✨
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Shh, please be <span class="vocab-unit1" 
+                    title="silent">silent</span>! The lecturer is coming. 🤫
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Oh! <span class="vocab-unit1" title="welcome">You're 
+                    welcome</span>, Intan, for the seat earlier. 😄
+                </div>
+            </div>
+            <!-- PERPUSTAKAAN -->
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Anyway, I want to go to the library now. I need to <span 
+                    class="vocab-unit2" title="borrow">borrow</span> a book.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Me too! I <span class="vocab-unit2" 
+                    title="borrow">borrowed</span> a book last week, and I <span class="vocab-unit2"
+                    title="promise">promise</span> to <span class="vocab-unit2" 
+                    title="return">return</span> it today.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Did you <span class="vocab-unit2" title="bring">bring</span>
+                    it?
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Yes, I <span class="vocab-unit2" 
+                    title="bring">brought</span> it. Here it is!
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    I <span class="vocab-unit2" title="lend">lent</span> my 
+                    dictionary to a friend yesterday.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Did she <span class="vocab-unit2" 
+                    title="return">return</span> it?
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Not yet. <span class="vocab-unit2" title="forget">I hope she
+                    doesn't forget.</span>
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    I <span class="vocab-unit2" title="choose">choose</span> 
+                    this book. What about you?
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    I <span class="vocab-unit2" title="prefer">prefer</span> 
+                    storybooks.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    This book <span class="vocab-unit2" title="belong">belongs 
+                    to</span> the language center, right?
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Yes. <span class="vocab-unit2" title="decide">I 
+                    decided</span> to read more this semester.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Good <span class="vocab-unit3" title="habit">habit</span>, 
+                    Juni!
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Yeah, reading is my <span class="vocab-unit3" 
+                    title="habit">habit</span> too.
+                </div>
+            </div>
+            <!-- KANTIN -->
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    How is your <span class="vocab-unit3" 
+                    title="condition">condition</span>, Fauzan? You looked tired.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    I'm okay now. <span class="vocab-unit1" 
+                    title="appreciation">Thank you for asking.</span>
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="apology">I'm sorry</span>, 
+                    I forgot to bring my wallet. 😥
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    It's okay. <span class="vocab-unit1" title="apology">This is
+                    my apology</span> for being late this morning.
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit2" title="yourself">Take care of 
+                    yourself</span>, Fauzan!
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit2" title="myself">I will take care of
+                    myself.</span> Thanks.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit2" title="himself">He always helps 
+                    others by himself.</span>
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Yes, <span class="vocab-unit2" title="herself">she is 
+                    right.</span>
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit2" title="themselves">They 
+                    themselves</span> also helped me last week.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    This <span class="vocab-unit3" 
+                    title="situation">situation</span> is very nice. We are a good team!
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit3" title="reason">The reason</span> 
+                    we work well is because we respect each other.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit3" title="careful">Be careful</span>,
+                    the floor is wet!
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Oh, thanks! That was <span class="vocab-unit3" 
+                    title="careless">careless</span> of the cleaner.
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Let's eat lunch <span class="vocab-unit3" 
+                    title="quickly">quickly</span>.
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    No, let's eat <span class="vocab-unit3" 
+                    title="slowly">slowly</span>. We still have time.
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    I can hear you <span class="vocab-unit3" 
+                    title="clearly">clearly</span>, Intan!
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    Haha, I've been <span class="vocab-unit3" 
+                    title="secretly">secretly</span> practicing my English.
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    Wow, <span class="vocab-unit1" title="friendly">that's very 
+                    friendly of you!</span> 🥰
+                </div>
+            </div>
+            <div class="message fauzan">
+                <div class="avatar">🧑🏻</div>
+                <div class="bubble">
+                    Okay, I have to go now. <span class="vocab-unit1" 
+                    title="farewell">Goodbye, everyone!</span>
+                </div>
+            </div>
+            <div class="message elis">
+                <div class="avatar">👩🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="farewell">Bye, Fauzan! See 
+                    you!</span>
+                </div>
+            </div>
+            <div class="message anggrianti">
+                <div class="avatar">👧🏻</div>
+                <div class="bubble">
+                    <span class="vocab-unit1" title="farewell">See you!</span> 👋
+                </div>
+            </div>
+        </div>
+
+        <!-- EMOJI ALUR CERITA -->
+        <div style="display: flex; justify-content: space-evenly; margin: 15px 0 5px; font-size: 1.7rem;">
+            <span>Terimakasih telah menyimak</span>
+            <span>Teks berdasarkan ide kelompok 4</span>
+            <span>Created by kelompok 4</span>
+        </div>
+        <hr>
+
+        <!-- REKAP VOCAB PER ORANG -->
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; margin-bottom: 20px;">
+            <div style="background: #d4f1f9; border-radius: 30px; padding: 20px; flex:1; min-width: 200px; border: 4px solid #8ac4d0;">
+                <h3 style="display: flex; gap: 10px;">🧑🏻 Fauzan <span style="background:#1d4e6b; color:white; padding:4px 14px; border-radius: 50px; font-size:0.9rem;">21 vocab</span></h3>
+                <p style="font-weight:600;">greetings, introduce, polite, respond, formal, gesture, welcome, apology, appreciation, farewell, borrow, promise, return, bring, choose, decide, habit, myself, careful, himself, themselves</p>
+            </div>
+            <div style="background: #ffdab9; border-radius: 30px; padding: 20px; flex:1; min-width: 200px; border: 4px solid #e6a57e;">
+                <h3 style="display: flex; gap: 10px;">👩🏻 Juni <span style="background:#714a1e; color:white; padding:4px 14px; border-radius: 50px; font-size:0.9rem;">18 vocab</span></h3>
+                <p style="font-weight:600;">introduce, noisy, crowded, informal, respectful, appreciation, farewell, borrow, lend, return, forget, prefer, belong, decide, condition, reason, quickly, herself</p>
+            </div>
+            <div style="background: #e2d1ff; border-radius: 30px; padding: 20px; flex:1; min-width: 200px; border: 4px solid #b79ced;">
+                <h3 style="display: flex; gap: 10px;">👧🏻 Intan <span style="background:#3f6b46; color:white; padding:4px 14px; border-radius: 50px; font-size:0.9rem;">18 vocab</span></h3>
+                <p style="font-weight:600;">respond, quiet, empty, expression, silent, apology, borrow, bring, return, belong, habit, himself, herself, themselves, situation, careless, slowly, clearly, secretly, friendly</p>
+            </div>
+        </div>
+
+        <!-- TABEL ADAPTASI VOCAB (LENGKAP) -->
+        <div class="table-wrap">
+            <h2 style="display: flex; gap: 10px; margin-bottom: 15px;">📋 Tabel Adaptasi Vocabulary <span style="font-size:1.5rem;">✏️</span></h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr><th>Vocab Asli</th><th>Adaptasi di Dialog</th><th>Unit</th><th>Anggota</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>greetings</td><td>Good morning / How are you?</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>farewell</td><td>Goodbye / See you</td><td>1</td><td>Fauzan, Juni, Intan</td></tr>
+                        <tr><td>polite</td><td>Please</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>formal</td><td>formal</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>informal</td><td>informal</td><td>1</td><td>Juni</td></tr>
+                        <tr><td>respond</td><td>Nice to meet you / Nice to meet you too</td><td>1</td><td>Fauzan, Intan</td></tr>
+                        <tr><td>introduce</td><td>This is our new friend</td><td>1</td><td>Fauzan, Juni</td></tr>
+                        <tr><td>expression</td><td>expression</td><td>1</td><td>Intan</td></tr>
+                        <tr><td>gesture</td><td>gesture</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>respectful</td><td>respectful</td><td>1</td><td>Juni</td></tr>
+                        <tr><td>friendly</td><td>that's very friendly of you</td><td>1</td><td>Juni</td></tr>
+                        <tr><td>silent</td><td>silent</td><td>1</td><td>Intan</td></tr>
+                        <tr><td>welcome</td><td>You're welcome</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>appreciation</td><td>Thank you for asking</td><td>1</td><td>Fauzan</td></tr>
+                        <tr><td>apology</td><td>I'm sorry / This is my apology</td><td>1</td><td>Intan, Fauzan</td></tr>
+                        <tr><td>myself</td><td>I will take care of myself</td><td>2</td><td>Fauzan</td></tr>
+                        <tr><td>yourself</td><td>Take care of yourself</td><td>2</td><td>Juni</td></tr>
+                        <tr><td>himself</td><td>He always helps others by himself</td><td>2</td><td>Intan</td></tr>
+                        <tr><td>herself</td><td>she is right</td><td>2</td><td>Juni, Intan</td></tr>
+                        <tr><td>themselves</td><td>They themselves</td><td>2</td><td>Fauzan</td></tr>
+                        <tr><td>belong</td><td>belongs to</td><td>2</td><td>Intan</td></tr>
+                        <tr><td>prefer</td><td>prefer</td><td>2</td><td>Juni</td></tr>
+                        <tr><td>decide</td><td>I decided</td><td>2</td><td>Juni</td></tr>
+                        <tr><td>promise</td><td>I promise</td><td>2</td><td>Fauzan</td></tr>
+                        <tr><td>borrow</td><td>borrow / borrowed</td><td>2</td><td>Fauzan, Juni, Intan</td></tr>
+                        <tr><td>lend</td><td>lent</td><td>2</td><td>Juni</td></tr>
+                        <tr><td>bring</td><td>bring / brought</td><td>2</td><td>Fauzan, Intan</td></tr>
+                        <tr><td>return</td><td>return</td><td>2</td><td>Fauzan, Juni, Intan</td></tr>
+                        <tr><td>choose</td><td>choose</td><td>2</td><td>Fauzan</td></tr>
+                        <tr><td>forget</td><td>don't forget / forget</td><td>2</td><td>Juni</td></tr>
+                        <tr><td>opinion</td><td>In my opinion</td><td>3</td><td>Fauzan, Juni</td></tr>
+                        <tr><td>habit</td><td>habit</td><td>3</td><td>Fauzan, Juni, Intan</td></tr>
+                        <tr><td>situation</td><td>situation</td><td>3</td><td>Intan</td></tr>
+                        <tr><td>condition</td><td>condition</td><td>3</td><td>Juni</td></tr>
+                        <tr><td>reason</td><td>The reason</td><td>3</td><td>Juni</td></tr>
+                        <tr><td>quiet</td><td>quiet</td><td>3</td><td>Fauzan, Intan</td></tr>
+                        <tr><td>noisy</td><td>noisy</td><td>3</td><td>Juni</td></tr>
+                        <tr><td>crowded</td><td>crowded</td><td>3</td><td>Juni, Fauzan</td></tr>
+                        <tr><td>empty</td><td>empty</td><td>3</td><td>Fauzan, Intan</td></tr>
+                        <tr><td>careful</td><td>Be careful</td><td>3</td><td>Fauzan</td></tr>
+                        <tr><td>careless</td><td>careless</td><td>3</td><td>Intan</td></tr>
+                        <tr><td>quickly</td><td>quickly</td><td>3</td><td>Juni</td></tr>
+                        <tr><td>slowly</td><td>slowly</td><td>3</td><td>Intan</td></tr>
+                        <tr><td>clearly</td><td>clearly</td><td>3</td><td>Fauzan</td></tr>
+                        <tr><td>secretly</td><td>secretly</td><td>3</td><td>Intan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FOOTNOTE LUCU -->
+        <div class="footnote">
+            <span style="font-size:1.8rem;">👆👆</span> Tabel diatas merupakan detail dari percakapan naskah yang kami ucapkan :)
+        </div>
+        <p style="text-align: right; margin-top: 25px; font-weight: 700; color: #b873b8;">dibuat dengan kerja sama🤩🙌</p>
+
+        <!-- ============ BAGIAN AKHIR: TERIMA KASIH & AUDIO ============ -->
+        <div class="thanks-section">
+            <p>🎧 AUDIO APA SIH INI?? 🎧</p>
+            <div class="audio-card">
+                <span style="font-size:2rem;">🎤👧🏻🧑🏻👩🏻</span>
+                <audio controls="" src="Audio.mp3">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="tap-effect">
+                    👆 TAP NIH ADA KEJUTAN! 👆
+                </div>
+            </div>
+            <p style="font-size:1.2rem; margin-top:20px; color:#4a2e4a;">
+                By: Fauzan · Juni · Intan 
+            </p>
+        </div>
+        <!-- =================================================================== -->
+    </div>
+</body></html>
